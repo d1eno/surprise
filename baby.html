@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise for You ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffcccc, #fff0b3, #ccefff);
+    text-align: center;
+    overflow-x: hidden;
+  }
+  h1 {
+    color: #ff4d6d;
+    margin-top: 50px;
+    font-size: 2em;
+  }
+  p, #promptText {
+    font-size: 1.2em;
+    color: #333;
+  }
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+  }
+  button:hover {
+    background-color: #ff1a4d;
+  }
+  #surprise {
+    display: none;
+    margin-top: 30px;
+    animation: fadeIn 1s ease-in-out;
+  }
+  img {
+    max-width: 80%;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,77,109,0.5);
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+  .heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg);}
+    100% { transform: translateY(-50px) translateX(50px) rotate(360deg);}
+  }
+</style>
+</head>
+<body>
+  <h1>Hello Baby!! 😘</h1>
+  <p id="promptText">Click the button if you want to be happy!</p>
+  <button id="happyBtn">Click Here</button>
+
+  <div id="surprise">
+    <h2>Surprise! ❤️</h2>
+    <p>Always thinking of you, I love you!! 😍</p>
+    <!-- Placeholder image. Palitan mo lang kapag online na yung picture niyo -->
+    <img src="https://i.imgur.com/hZZD4zj.jpeg" alt="Us">
+  </div>
+
+<script>
+const btn = document.getElementById('happyBtn');
+const surprise = document.getElementById('surprise');
+const promptText = document.getElementById('promptText');
+
+btn.addEventListener('click', () => {
+  // button at prompt text mawawala
+  btn.style.display = 'none';
+  promptText.style.display = 'none';
+
+  // show surprise
+  surprise.style.display = 'block';
+
+  // create floating hearts
+  createHearts();
+});
+
+function createHearts() {
+  for(let i=0;i<20;i++){
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.fontSize = (15+Math.random()*20)+'px';
+    heart.style.animationDuration = (3+Math.random()*4)+'s';
+    heart.innerHTML = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+}
+</script>
+</body>
+</html>
